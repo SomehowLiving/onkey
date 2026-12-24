@@ -11,18 +11,31 @@ permissions:
   id-token: write
 
 jobs:
-  release:
+  # Exiting a step early doesn't stop the steps after it, and a job's `if` can't
+  # read secrets. So this job reads the switch and the release job depends on it.
+  switch:
     runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      enabled: ${{ steps.flag.outputs.enabled }}
     steps:
       - name: Check SEMANTIC_RELEASE flag
+        id: flag
         run: |
-          if [ "${SEMANTIC_RELEASE}" != "true" ]; then
+          if [ "${SEMANTIC_RELEASE}" = "true" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
             echo "Semantic release disabled"
-            exit 0
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
           fi
         env:
           SEMANTIC_RELEASE: ${{ secrets.SEMANTIC_RELEASE }}
 
+  release:
+    needs: switch
+    if: needs.switch.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
