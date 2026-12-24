@@ -5,9 +5,16 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
+const title = 'Onkey: self-hosted email login with smart contract wallets';
+const description =
+  'Open-source web3 login you host yourself. People sign in with an email code and get an ERC-4337 smart account. React SDK on npm as @onkey/sdk.';
+
 export const metadata: Metadata = {
-  title: 'Onkey Demo',
-  description: 'Self-hosted Web3 authentication SDK demo',
+  metadataBase: new URL('https://onkey.somehowliving.tech'),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: 'Onkey', url: '/', title, description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -17,4 +24,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-
