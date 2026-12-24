@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onkey.somehowliving.tech/sitemap.xml
